@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEKS 7.7C Motion Graphs Review</title>
+<meta name="claude:search" content="Interactive semester exam review for 7th grade science TEKS 7.7C. Students enter their name, then complete four locked rounds of five questions on distance-time graphs, average speed, and matching scenarios to motion graphs. Ends with a screenshot-able completion page with the score. Also called a motion graph quiz or study site.">
+<style>
+:root{--bg:#f5f8fc;--card:#fff;--tx:#1b2a3a;--mut:#5b6b7c;--pri:#2a6fdb;--ok:#1e8a4c;--okb:#e3f5ea;--bad:#c0392b;--badb:#fdeceb;--bd:#d5dde8;--c1:#2a6fdb;--c2:#e67e22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a24;--card:#1b2633;--tx:#e8eef5;--mut:#9fb0c2;--pri:#6aa3f5;--ok:#5fd08d;--okb:#17331f;--bad:#f1867b;--badb:#3a1f1c;--bd:#33445a;--c1:#6aa3f5;--c2:#f0a05a}}
+:root[data-theme="dark"]{--bg:#121a24;--card:#1b2633;--tx:#e8eef5;--mut:#9fb0c2;--pri:#6aa3f5;--ok:#5fd08d;--okb:#17331f;--bad:#f1867b;--badb:#3a1f1c;--bd:#33445a;--c1:#6aa3f5;--c2:#f0a05a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;margin:.2em 0}h2{margin:.2em 0 .6em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:14px 0}
+.mut{color:var(--mut)}
+button{font:inherit;border:0;border-radius:8px;padding:10px 18px;background:var(--pri);color:#fff;cursor:pointer;font-weight:600}
+button.sec{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text]{font:inherit;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%;max-width:340px}
+input.n{width:110px}
+.rnd{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.rnd.lock{opacity:.55}
+.badge{font-size:.85rem;color:var(--mut)}
+.q.ok{border-color:var(--ok);background:var(--okb)}.q.bad{border-color:var(--bad);background:var(--badb)}
+.fb{margin-top:10px;font-size:.95rem}.fb b.g{color:var(--ok)}.fb b.r{color:var(--bad)}
+label.o{display:block;padding:6px 8px;border-radius:6px;cursor:pointer}
+label.o:hover{background:var(--bg)}
+.gopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.gopts label{border:1px solid var(--bd);border-radius:8px;padding:6px;text-align:center;cursor:pointer;background:var(--card)}
+.gopts svg{max-width:100%;height:auto}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid var(--bd);padding:4px 12px;text-align:center}
+.wrap{overflow-x:auto}svg text{fill:var(--tx);font:11px system-ui}
+.rev{border-left:4px solid var(--pri);background:var(--card);padding:10px 14px;border-radius:6px;margin:14px 0}
+.cert{text-align:center;border:3px solid var(--pri)}.big{font-size:2.6rem;font-weight:800;color:var(--pri)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const SH={up:[[0,0],[10,40]],flat:[[0,20],[10,20]],down:[[0,40],[10,0]],stopGo:[[0,0],[4,20],[7,20],[10,40]],out:[[0,0],[5,40],[10,0]],fastSlow:[[0,0],[3,30],[10,40]],slowFast:[[0,0],[7,10],[10,40]],rest:[[0,0],[3,30],[6,30],[10,0]]};
+const G=(p,xm,ym,xs,ys)=>({s:[{p,c:1}],xm,ym,xs,ys});
+const T=(a,b)=>({x:a,y:b});
+const ROUNDS=[
+{n:"Round 1: Reading Distance-Time Graphs",rev:"To read a distance-time graph, find the time on the x-axis, go up to the line, then across to the y-axis. A <b>flat</b> line means at rest. A <b>steeper</b> line means faster. A line going up means moving away; going down means coming back.",
+q:[
+{t:"A runner moves away from the starting line. How far has the runner traveled after 4 seconds?",g:G([[0,0],[2,10],[4,20],[6,30],[8,40]],8,40,2,10),a:20,u:"m",ex:"Find 4 s on the x-axis, go up to the line, and read across: 20 m."},
+{t:"What is the object doing between 3 s and 6 s?",g:G([[0,0],[3,30],[6,30],[9,60]],9,60,3,10),o:["Moving at constant speed","Staying at rest","Speeding up","Moving back toward the start"],a:1,ex:"The line is flat, so distance is not changing. The object is at rest."},
+{t:"What is the greatest distance from the start that the object reaches?",g:G([[0,0],[3,25],[5,25],[8,0]],8,30,1,5),a:25,u:"m",ex:"The highest point on the line is 25 m."},
+{t:"Student X (blue) and Student Y (orange) are walking. Which student is moving faster?",g:{s:[{p:[[0,0],[10,50]],c:1},{p:[[0,0],[10,20]],c:2}],xm:10,ym:50,xs:2,ys:10},o:["Student X (blue)","Student Y (orange)","Both the same speed","Cannot tell"],a:0,ex:"The steeper line is faster. X goes 50 m in 10 s (5 m/s); Y goes 20 m in 10 s (2 m/s)."},
+{t:"During which time interval is the object moving the fastest?",g:G([[0,0],[2,10],[6,10],[8,30]],8,30,2,5),o:["0 to 2 s","2 to 6 s","6 to 8 s","All the same"],a:2,ex:"The steepest part is 6 to 8 s: 20 m in 2 s = 10 m/s. From 0 to 2 s it is 5 m/s, and from 2 to 6 s it is at rest."}]},
+{n:"Round 2: Average Speed from Graphs and Data",rev:"<b>Average speed = total distance ÷ total time.</b> Include any time spent resting. If an object goes out and back, add both distances to get total distance traveled.",
+q:[
+{t:"Calculate the average speed for the whole 10-second trip.",g:G([[0,0],[2,20],[10,40]],10,40,2,10),a:4,u:"m/s",ex:"Total distance 40 m ÷ total time 10 s = 4 m/s."},
+{t:"A toy car's motion was recorded. What is its average speed?",tb:[["Time (s)",0,2,4,6,8],["Distance (m)",0,12,24,36,48]],a:6,u:"m/s",ex:"48 m ÷ 8 s = 6 m/s."},
+{t:"A cyclist rides, stops to rest, then rides again. What is the average speed for the whole trip?",g:G([[0,0],[4,40],[8,40],[10,60]],10,60,2,10),a:6,u:"m/s",ex:"The rest time counts. 60 m ÷ 10 s = 6 m/s."},
+{t:"A student walks along a track. What is the average speed for the whole trip?",tb:[["Time (s)",0,5,10,15],["Distance (m)",0,18,30,60]],a:4,u:"m/s",ex:"Use the last row of data: 60 m ÷ 15 s = 4 m/s."},
+{t:"An object moves away from the start and then returns. What is its average SPEED for the whole 8 s trip?",g:G([[0,0],[4,40],[8,0]],8,40,2,10),a:10,u:"m/s",ex:"Total distance traveled = 40 m out + 40 m back = 80 m. 80 ÷ 8 s = 10 m/s. (Average velocity would be 0 because it ended where it started.)"}]},
+{n:"Round 3: Match the Scenario to the Graph",rev:"Rising line = moving away. Flat line = stopped. Falling line = coming back. Steeper = faster. If the slope changes, the speed changed.",
+q:[
+{t:"A runner jogs at a steady pace away from the starting line.",gm:["flat","up","down","out"],a:1,ex:"Steady speed away from the start is a straight line rising upward."},
+{t:"A student stands still at a bus stop 20 m from school.",gm:["stopGo","down","up","flat"],a:3,ex:"Not moving means distance stays the same: a flat line."},
+{t:"A dog runs away from its owner, stops to sniff something, then keeps running away at the same speed.",gm:["out","fastSlow","stopGo","up"],a:2,ex:"Up, flat (the stop), then up again: Graph C."},
+{t:"A cyclist rides away from home, then turns around and rides back to the start at the same speed.",gm:["up","rest","down","out"],a:3,ex:"The line rises, then falls back to zero at the same steepness."},
+{t:"A car starts out fast, then slows down but keeps moving away.",gm:["slowFast","fastSlow","flat","stopGo"],a:1,ex:"Steep at first, then less steep: Graph B."}]},
+{n:"Round 4: Challenge Round",rev:"Use all your tools: read values from the graph, find speed with distance ÷ time for each segment, and use total distance ÷ total time for average speed.",
+q:[
+{t:"A student walks away from home to the park, rests at the park, then walks back home.",gm:["out","stopGo","rest","flat"],a:2,ex:"Up (walking to the park), flat (resting), down (walking home)."},
+{t:"Which scenario best matches this graph?",g:G([[0,0],[4,24],[8,24],[10,0]],10,30,2,6),o:["A bike rides away, stops for a break, then rides back to the start faster than it left.","A bike rides away, stops, then keeps going away.","A bike rides away and returns without stopping.","A bike stays at rest the whole time."],a:0,ex:"Up, flat, then down. The return takes only 2 s, while the trip out took 4 s, so the return is faster."},
+{t:"What is the bike's speed during the first 4 seconds?",g:G([[0,0],[4,24],[8,24],[10,0]],10,30,2,6),a:6,u:"m/s",ex:"24 m ÷ 4 s = 6 m/s."},
+{t:"What is the bike's speed during the last 2 seconds (8 to 10 s)? Give the speed only.",g:G([[0,0],[4,24],[8,24],[10,0]],10,30,2,6),a:12,u:"m/s",ex:"It travels 24 m back in 2 s: 24 ÷ 2 = 12 m/s."},
+{t:"A hiker walks 60 m away in 20 s, rests for 10 s, then walks 60 m back in 30 s. What is the average speed for the whole trip?",a:2,u:"m/s",ex:"Total distance = 60 + 60 = 120 m. Total time = 20 + 10 + 30 = 60 s. 120 ÷ 60 = 2 m/s."}]},
+{n:"Round 5: Distance, Displacement, and Describing Motion",rev:"<b>Distance</b> is the total length of the path traveled (add up every part, out and back). <b>Displacement</b> is how far the object ends up from where it started, in a straight line (final position minus starting position). On a graph: a line rising means moving <b>away</b> from the starting point; falling means moving <b>toward</b> it; a straight line is <b>steady speed</b>; a line that curves steeper and steeper means <b>accelerating</b>.",
+q:[
+{t:"An object moves as shown. What is the TOTAL DISTANCE the object traveled in 10 seconds?",g:G([[0,0],[4,40],[8,40],[10,10]],10,40,2,10),a:70,u:"m",ex:"Add each part of the trip: 40 m away + 0 m while resting + 30 m back (from 40 m down to 10 m) = 70 m."},
+{t:"Use the same graph. What is the object's DISPLACEMENT at 10 seconds (how far it is from where it started)?",g:G([[0,0],[4,40],[8,40],[10,10]],10,40,2,10),a:10,u:"m",ex:"Displacement = final position − starting position = 10 m − 0 m = 10 m. It ended 10 m from the start, even though it traveled 70 m."},
+{t:"A student walks as shown on the graph. What is the student's DISPLACEMENT after 10 seconds?",g:G([[0,0],[3,30],[6,30],[10,0]],10,30,2,6),a:0,u:"m",ex:"The student ended exactly where they started, so displacement is 0 m. (The total distance traveled was 30 m out + 30 m back = 60 m.)"},
+{t:"How is the object moving?",g:G([[0,0],[2,12],[4,24],[6,36]],6,36,2,6),o:["Toward the starting point at a steady speed","Away from the starting point and accelerating (speeding up)","Away from the starting point at a steady speed","At rest"],a:2,ex:"The distance is increasing, so it is moving away from the start. The line is straight, so the slope never changes and the speed is steady (12 m in every 2 s = 6 m/s)."},
+{t:"How is the object moving?",g:G([[0,40],[2,30],[4,20],[6,10],[8,0]],8,40,2,10),o:["Toward the starting point at a steady speed","Away from the starting point at a steady speed","Toward the starting point and speeding up","At rest"],a:0,ex:"The distance from the start is decreasing, so it is moving toward the starting point. The line is straight, so the speed is steady (5 m/s)."}]}
+];
+(function(){const a=ROUNDS[0],b=ROUNDS[1];ROUNDS.splice(0,2,{n:"Round 1: Reading Graphs and Calculating Average Speed",rev:a.rev+" "+b.rev,q:[a.q[0],a.q[1],b.q[0],b.q[1],b.q[4]]});ROUNDS.push(ROUNDS.splice(2,1)[0]);ROUNDS.forEach((r,i)=>r.n=r.n.replace(/Round \d/,'Round '+(i+1)))})();
+function svg(g,plain){const W=plain?200:340,H=plain?150:230,l=plain?22:46,b=plain?20:36,t=10,r=12,pw=W-l-r,ph=H-t-b;
+const X=v=>l+v/g.xm*pw,Y=v=>t+ph-v/g.ym*ph;let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="distance-time graph">`;
+if(!plain){for(let v=0;v<=g.xm;v+=g.xs)s+=`<line x1="${X(v)}" y1="${t}" x2="${X(v)}" y2="${t+ph}" stroke="var(--bd)"/><text x="${X(v)}" y="${t+ph+14}" text-anchor="middle">${v}</text>`;
+for(let v=0;v<=g.ym;v+=g.ys)s+=`<line x1="${l}" y1="${Y(v)}" x2="${l+pw}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${l-5}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+s+=`<text x="${l+pw/2}" y="${H-2}" text-anchor="middle">Time (s)</text><text transform="translate(11 ${t+ph/2}) rotate(-90)" text-anchor="middle">Distance (m)</text>`}
+else s+=`<text x="${l+pw/2}" y="${H-3}" text-anchor="middle">Time</text><text transform="translate(9 ${t+ph/2}) rotate(-90)" text-anchor="middle">Distance</text>`;
+s+=`<path d="M${l} ${t}V${t+ph}H${l+pw}" fill="none" stroke="var(--tx)" stroke-width="1.5"/>`;
+g.s.forEach(o=>{s+=`<polyline fill="none" stroke="var(--c${o.c})" stroke-width="3" stroke-linejoin="round" points="${o.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;if(!plain)o.p.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="var(--c${o.c})"/>`)});
+return s+'</svg>'}
+const E=id=>document.getElementById(id),app=E('app');
+let ST={name:'',done:[],sc:[]},cur=0,checked=false,first=0;
+try{const j=JSON.parse(localStorage.getItem('c77')||'null');if(j&&j.name)ST=j}catch(e){}
+const save=()=>{try{localStorage.setItem('c77',JSON.stringify(ST))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function start(){app.innerHTML=`<h1>TEKS 7.7C Semester Exam Review</h1><p class="mut">Motion graphs: reading them, finding average speed, and matching them to scenarios.</p><div class="card"><h2>Enter your name to begin</h2><p><input type="text" id="nm" placeholder="First and last name" maxlength="40"></p><button id="go">Start</button></div>`;
+E('go').onclick=()=>{const v=E('nm').value.trim();if(!v){E('nm').focus();return}ST={name:v,done:[],sc:[]};save();home()}}
+function home(){let h=`<h1>TEKS 7.7C Semester Exam Review</h1><p class="mut">Welcome, ${esc(ST.name)}! Finish each round to unlock the next one.</p>`;
+ROUNDS.forEach((r,i)=>{const d=ST.done[i],open=i==0||ST.done[i-1];h+=`<div class="card rnd ${open?'':'lock'}"><div><b>${r.n}</b><div class="badge">${d?'Completed: '+ST.sc[i]+'/5':open?'5 questions':'Locked: finish the previous round'}</div></div><button ${open?'':'disabled'} onclick="openR(${i})">${d?'Redo':open?'Start':'Locked'}</button></div>`});
+if(ST.done.filter(Boolean).length==ROUNDS.length)h+=`<button onclick="finish()">View completion page</button>`;
+h+=`<p><button class="sec" onclick="ST={name:'',done:[],sc:[]};save();start()">Not you? Change name</button></p>`;app.innerHTML=h;scrollTo(0,0)}
+function openR(i){cur=i;checked=false;first=0;const r=ROUNDS[i];let h=`<button class="sec" onclick="home()">← Rounds</button><h1>${r.n}</h1>`;
+r.q.forEach((q,k)=>{h+=`<div class="card q" id="q${k}"><b>${k+1}.</b> ${q.t}`;
+if(q.g)h+=`<div class="wrap">${svg(q.g)}</div>`;
+if(q.tb)h+=`<div class="wrap"><table>${q.tb.map((row,ri)=>'<tr>'+row.map(c=>ri==0||c===row[0]?`<th>${c}</th>`:`<td>${c}</td>`).join('')+'</tr>').join('')}</table></div>`;
+if(q.o)h+=q.o.map((o,j)=>`<label class="o"><input type="radio" name="a${k}" value="${j}"> ${o}</label>`).join('');
+else if(q.gm)h+=`<div class="gopts">`+q.gm.map((s,j)=>`<label>${svg({s:[{p:SH[s],c:1}],xm:10,ym:40},1)}<br><input type="radio" name="a${k}" value="${j}"> <b>${'ABCD'[j]}</b></label>`).join('')+`</div>`;
+else h+=`<p><input class="n" type="text" inputmode="decimal" id="a${k}" placeholder="Answer"> ${q.u}</p>`;
+h+=`<div class="fb" id="f${k}"></div></div>`});
+h+=`<div id="rv"></div><div class="row"><button id="chk" onclick="check()">Check my answers</button><button id="fin" class="sec" style="display:none" onclick="doneR()">Finish round</button></div>`;app.innerHTML=h;scrollTo(0,0)}
+function val(q,k){if(q.o||q.gm){const c=document.querySelector(`input[name=a${k}]:checked`);return c?+c.value:null}const v=parseFloat(E('a'+k).value.replace(/[^0-9.\-]/g,''));return isNaN(v)?null:v}
+function check(){const r=ROUNDS[cur];let ok=0,miss=0,blank=0;
+r.q.forEach((q,k)=>{if(val(q,k)===null)blank++});
+if(blank){E('rv').innerHTML=`<div class="rev">Answer all 5 questions first (${blank} left).</div>`;return}
+r.q.forEach((q,k)=>{const card=E('q'+k);if(card.classList.contains('ok'))return;const v=val(q,k);
+const good=(q.o||q.gm)?v===q.a:Math.abs(v-q.a)<0.01;
+card.classList.remove('bad');
+if(good){card.classList.add('ok');card.querySelectorAll('input').forEach(i=>i.disabled=true);E('f'+k).innerHTML=`<b class="g">Correct!</b> ${q.ex}`;if(!checked)first++}
+else{card.classList.add('bad');miss++;E('f'+k).innerHTML=`<b class="r">Not quite.</b> ${q.ex}<br><span class="mut">Change your answer and check again to practice.</span>`}});
+if(blank){E('rv').innerHTML=`<div class="rev">Answer all 5 questions first (${blank} left).</div>`;return}
+checked=true;
+const wrong=r.q.filter((q,k)=>!E('q'+k).classList.contains('ok')).length;
+E('rv').innerHTML=wrong?`<div class="rev"><b>Review time:</b> ${r.rev}</div>`:`<div class="rev"><b>Great work!</b> You got every question right.</div>`;
+E('fin').style.display='';E('chk').textContent='Check again';
+E('rv').scrollIntoView({behavior:'smooth',block:'center'})}
+function doneR(){ST.done[cur]=true;ST.sc[cur]=first;save();if(ST.done.filter(Boolean).length==ROUNDS.length&&cur==ROUNDS.length-1)finish();else home()}
+function finish(){const tot=ST.sc.reduce((a,b)=>a+b,0),mx=ROUNDS.length*5;
+app.innerHTML=`<div class="card cert"><h1>Review Complete!</h1><p>TEKS 7.7C Semester Exam Review</p><h2>${esc(ST.name)}</h2><div class="big">${tot} / ${mx}</div><p class="mut">First-try score</p><table style="margin:0 auto">${ROUNDS.map((r,i)=>`<tr><td>${r.n.split(':')[0]}</td><td>${ST.sc[i]}/5</td></tr>`).join('')}</table><p>Completed ${new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})} at ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</p><p><b>Take a screenshot of this page to show you finished.</b></p></div><div class="row"><button class="sec" onclick="home()">Back to rounds</button></div>`;scrollTo(0,0)}
+let qi=0,att=0;
+function qHTML(q,k){let h=`<b>${k+1}.</b> ${q.t}`;
+if(q.g)h+=`<div class="wrap">${svg(q.g)}</div>`;
+if(q.tb)h+=`<div class="wrap"><table>${q.tb.map((row,ri)=>'<tr>'+row.map(c=>ri==0||c===row[0]?`<th>${c}</th>`:`<td>${c}</td>`).join('')+'</tr>').join('')}</table></div>`;
+if(q.o)h+=q.o.map((o,j)=>`<label class="o"><input type="radio" name="a${k}" value="${j}"> ${o}</label>`).join('');
+else if(q.gm)h+=`<div class="gopts">`+q.gm.map((s,j)=>`<label>${svg({s:[{p:SH[s],c:1}],xm:10,ym:40},1)}<br><input type="radio" name="a${k}" value="${j}"> <b>${'ABCD'[j]}</b></label>`).join('')+`</div>`;
+else h+=`<p><input class="n" type="text" inputmode="decimal" id="a${k}" placeholder="Answer"> ${q.u}</p>`;
+return h}
+function openR(i){cur=i;qi=0;first=0;showQ()}
+function showQ(){att=0;const r=ROUNDS[cur],q=r.q[qi];
+app.innerHTML=`<button class="sec" onclick="home()">← Rounds</button><h1>${r.n}</h1><p class="mut">Question ${qi+1} of ${r.q.length}</p><div class="card q" id="q${qi}">${qHTML(q,qi)}<div class="fb" id="f${qi}"></div></div><div class="row"><button id="chk" onclick="check()">Check my answer</button><button id="retry" class="sec" style="display:none" onclick="retry()">Try again</button><button id="nxt" style="display:none" onclick="nextQ()">${qi==r.q.length-1?'Finish round':'Next question'}</button></div>`;scrollTo(0,0)}
+function check(){const r=ROUNDS[cur],q=r.q[qi],k=qi,v=val(q,k),f=E('f'+k),card=E('q'+k);
+if(v===null){f.innerHTML='<span class="mut">Choose or enter an answer first.</span>';return}
+const good=(q.o||q.gm)?v===q.a:Math.abs(v-q.a)<0.01;
+card.querySelectorAll('input').forEach(i=>i.disabled=true);E('chk').style.display='none';E('nxt').style.display='';
+card.classList.remove('ok','bad');
+if(good){card.classList.add('ok');if(att==0)first++;f.innerHTML=`<b class="g">Correct!</b> ${att?'Nice job fixing it. ':''}Here is why it works:<p>${q.ex}</p>`}
+else{card.classList.add('bad');E('retry').style.display='';f.innerHTML=`<b class="r">Not quite.</b> Let's re-teach this.<div class="rev"><b>Key idea:</b> ${r.rev}</div><p><b>Worked solution:</b> ${q.ex}</p><p class="mut">Try the question again to lock it in, or move on.</p>`}
+f.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function retry(){att++;const k=qi,card=E('q'+k);card.classList.remove('ok','bad');card.querySelectorAll('input').forEach(i=>{i.disabled=false;i.checked=false;if(i.type=='text')i.value=''});E('f'+k).innerHTML='';E('chk').style.display='';E('retry').style.display='none';E('nxt').style.display='none'}
+function nextQ(){if(qi==ROUNDS[cur].q.length-1)doneR();else{qi++;showQ()}}
+ST.name?home():start();
+</script>
+</body>
+</html>
